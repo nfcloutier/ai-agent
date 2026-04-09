@@ -1,5 +1,6 @@
 import os
 import subprocess
+from google.genai import types
 
 def run_python_file(working_directory, file_path, args=None):
     try:
@@ -37,3 +38,25 @@ def run_python_file(working_directory, file_path, args=None):
 
     except Exception as ex:
         return f"Error: executing Python file: {ex}"
+    
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Runs the python file at the provided file path relative to the working directory, via a python interpreter",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(                
+                type=types.Type.STRING,
+                description="The python file path to be run, relative to the working directory (default is the working directory itself)",
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                description="The arguments to be supplied to the python file for context when it is run via the interpreter",
+                items=types.Schema(
+                    type=types.Type.STRING
+                ),
+            ),
+        },
+        required=["file_path"],
+    ),
+)
